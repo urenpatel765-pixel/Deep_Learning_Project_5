@@ -399,10 +399,10 @@ Potential future enhancements include:
 
 ## 👨‍💻 Author
 
-**Het Patel**
+**UREN Patel**
 
-🎓 M.Sc. IT  
-🏫 SKIPS University
+🎓 MCA
+🏫 Red and White 
 
 📌 Deep Learning Practical Report 5
 
