@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Learning Practical Report 5 — IMDb Sentiment Analysis</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#1f2937;font:16px/1.6 Arial,sans-serif}
+header{background:linear-gradient(120deg,#172554,#2563eb,#0f766e);color:white;padding:48px 22px}
+.hero,main{max-width:1050px;margin:auto}.tag{letter-spacing:2px;text-transform:uppercase;font-size:13px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.15;margin:10px 0}header p{max-width:750px}
+main{padding:25px 18px 45px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.card,section{background:white;border:1px solid #dbe3ee;border-radius:14px;padding:22px;margin:17px 0;box-shadow:0 4px 16px #0f172a08}
+.cards .card{margin:0}.metric{font-size:30px;font-weight:bold;color:#172554}.muted{color:#64748b;font-size:13px}
+h2{color:#172554;margin-top:0}table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #e2e8f0}th{background:#eef2ff;color:#1e3a8a}
+.best{color:#15803d;font-weight:bold}.badge{display:inline-block;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:20px;font-size:13px;font-weight:bold}
+.note{background:#eff6ff;padding:14px;border-left:4px solid #2563eb;border-radius:7px}
+.bar{height:12px;background:#e2e8f0;border-radius:9px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#2563eb,#0f766e)}
+.row{margin:10px 0}.row small{display:flex;justify-content:space-between}footer{text-align:center;color:#64748b;padding:20px}
+@media(max-width:600px){table{font-size:12px}th,td{padding:7px}}
+@media print{body{background:white}section,.card{box-shadow:none;break-inside:avoid}}
+</style></head><body>
+<header><div class="hero"><div class="tag">Deep Learning · Practical Report 5</div>
+<h1>IMDb Movie Review<br>Sentiment Analysis</h1>
+<p>Comparative evaluation of ANN, SimpleRNN, LSTM, Stacked LSTM and GRU for binary sentiment classification.</p>
+<p><b>Dataset:</b> IMDb 50K Movie Reviews &nbsp; | &nbsp; <b>Classes:</b> Positive / Negative</p></div></header>
+<main>
+<div class="cards">
+<div class="card"><div class="muted">Test samples</div><div class="metric">9,916</div><div class="muted">Stratified test split</div></div>
+<div class="card"><div class="muted">Best accuracy</div><div class="metric">88.29%</div><div class="muted">Stacked LSTM</div></div>
+<div class="card"><div class="muted">Best F1 score</div><div class="metric">88.37%</div><div class="muted">GRU</div></div>
+<div class="card"><div class="muted">Task 7 checks</div><div class="metric">12 / 12</div><span class="badge">Passed</span></div>
+</div>
+<section><h2>1. Project Overview</h2><p>This practical applies neural-network models to classify movie reviews as positive or negative. The workflow includes text preprocessing, tokenization, sequence padding, model training, performance comparison, error analysis and custom-review inference.</p><div class="note"><b>Final recommendation:</b> GRU achieved the highest F1 score (0.8837), balancing precision and recall.</div></section>
+<section><h2>2. Dataset and Preprocessing</h2><ul>
+<li>Initial dataset: 50,000 reviews, balanced at 25,000 per sentiment.</li><li>Removed 418 exact duplicates and 5 further duplicates after cleaning.</li>
+<li>Final cleaned dataset: 49,577 records; no missing values in the initial dataset.</li>
+<li>Stratified 80/20 split: 39,661 training samples and 9,916 test samples.</li>
+<li>Tokenizer vocabulary cap: 10,000; embedding dimension: 32.</li><li>Padding length: 585, based on the training-sequence 95th percentile.</li></ul></section>
+<section><h2>3. Model Performance Comparison</h2>
+<table><thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th></tr></thead><tbody>
+<tr><td>ANN</td><td>87.46%</td><td class="best">90.39%</td><td>83.95%</td><td>87.05%</td><td class="best">95.21%</td></tr>
+<tr><td>SimpleRNN</td><td>82.09%</td><td>80.00%</td><td>85.75%</td><td>82.78%</td><td>88.87%</td></tr>
+<tr><td>LSTM</td><td>87.66%</td><td>85.55%</td><td class="best">90.74%</td><td>88.07%</td><td>94.26%</td></tr>
+<tr><td>Stacked LSTM</td><td class="best">88.29%</td><td>88.19%</td><td>88.53%</td><td>88.36%</td><td>94.52%</td></tr>
+<tr><td>GRU</td><td>88.10%</td><td>86.71%</td><td>90.09%</td><td class="best">88.37%</td><td>94.88%</td></tr>
+</tbody></table>
+<h3>Accuracy chart</h3>
+<div class="row"><small><span>ANN</span><span>87.46%</span></small><div class="bar"><div class="fill" style="width:87.46%"></div></div></div>
+<div class="row"><small><span>SimpleRNN</span><span>82.09%</span></small><div class="bar"><div class="fill" style="width:82.09%"></div></div></div>
+<div class="row"><small><span>LSTM</span><span>87.66%</span></small><div class="bar"><div class="fill" style="width:87.66%"></div></div></div>
+<div class="row"><small><span>Stacked LSTM</span><span>88.29%</span></small><div class="bar"><div class="fill" style="width:88.29%"></div></div></div>
+<div class="row"><small><span>GRU</span><span>88.10%</span></small><div class="bar"><div class="fill" style="width:88.10%"></div></div></div>
+<p class="muted">Highlighted values mark the best model for each metric.</p></section>
+<section><h2>4. GRU Error Analysis</h2><table><tr><th>Actual / Predicted</th><th>Negative</th><th>Positive</th></tr><tr><th>Actual Negative</th><td>4,252 (TN)</td><td>687 (FP)</td></tr><tr><th>Actual Positive</th><td>493 (FN)</td><td>4,484 (TP)</td></tr></table><ul><li>Correct: 8,736 / 9,916</li><li>Incorrect: 1,180</li><li>False positives: 687</li><li>False negatives: 493</li><li>Reported accuracy: 88.10%</li></ul></section>
+<section><h2>5. Sequence-Length Robustness</h2><table><tr><th>Review length</th><th>Count</th><th>Accuracy</th></tr><tr><td>Short (&lt;100 tokens)</td><td>1,240</td><td>88.63%</td></tr><tr><td>Medium (100–250)</td><td>5,746</td><td>88.15%</td></tr><tr><td>Long (&gt;250)</td><td>2,930</td><td>87.78%</td></tr></table><p>Accuracy was similar across length groups, with a modest decline for longer reviews.</p></section>
+<section><h2>6. Custom Inference Examples</h2><table><tr><th>Review</th><th>Prediction</th><th>P(Positive)</th></tr>
+<tr><td>This movie was absolutely fantastic. I loved every moment.</td><td>Positive</td><td>0.6867</td></tr><tr><td>The movie was boring and disappointing.</td><td>Negative</td><td>0.0474</td></tr><tr><td>Excellent acting, wonderful direction and a beautiful story.</td><td>Positive</td><td>0.8907</td></tr><tr><td>Worst movie I have ever watched. Completely waste of time.</td><td>Negative</td><td>0.0273</td></tr><tr><td>The film was average but some scenes were interesting.</td><td>Negative</td><td>0.2707</td></tr><tr><td>A masterpiece with outstanding performances.</td><td>Positive</td><td>0.9041</td></tr></table><p class="muted">Model probabilities are outputs, not guarantees. Nuanced reviews may be interpreted differently by a human reader.</p></section>
+<section><h2>7. Metric Leaders and Recommendation</h2><ul><li><b>Accuracy:</b> Stacked LSTM — 0.8829</li><li><b>Precision:</b> ANN — 0.9039</li><li><b>Recall:</b> LSTM — 0.9074</li><li><b>F1:</b> GRU — 0.8837</li><li><b>ROC-AUC:</b> ANN — 0.9521</li></ul><p>Stacked LSTM achieved the highest accuracy, while GRU achieved the highest F1 score. GRU is recommended where balanced precision and recall are important. Stacked LSTM may be selected when accuracy is the main objective.</p></section>
+<section><h2>8. Completion Summary</h2><p><span class="badge">7 / 7 subtasks complete</span> &nbsp; <span class="badge">12 / 12 quality checks passed</span></p><ul><li>7.1 Model comparison — PASS</li><li>7.2 ROC curves — PASS</li><li>7.3 Sequence robustness — PASS</li><li>7.4 Error analysis — PASS</li><li>7.5 Custom prediction — PASS</li><li>7.6 Recommendation — PASS</li><li>7.7 Quality checks and HTML export — PASS</li></ul><p><b>Original notebook HTML export reported in Jupyter:</b><br><code>C:\Users\urenp\task7_outputs\Deep_Learning_Project_5.html</code></p><p class="muted">This is a formatted standalone results report based on the shared project outputs, not a direct nbconvert rendering of the original notebook containing every code cell and output.</p></section>
+</main><footer>Deep Learning Practical Report 5 · IMDb Sentiment Analysis</footer></body></html>
